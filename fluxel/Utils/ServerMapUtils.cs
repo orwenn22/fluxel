@@ -37,7 +37,7 @@ public static class ServerMapUtils
         Length = (int)json.HitObjects.Max(h => h.Time),
         Hits = json.HitObjects.Count(h => h.HoldTime == 0 && h.Type == 0),
         LongNotes = json.HitObjects.Count(h => h.HoldTime > 0 && h.Type == 0) * 2,
-        Landmines = json.HitObjects.Count(h => h.Landmine),
+        Landmines = json.HitObjects.Count(h => h.Landmine && !h.Ghost),
         NotesPerSecond = MapUtils.GetNps(json.HitObjects)
     };
 
